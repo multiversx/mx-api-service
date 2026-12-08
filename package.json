@@ -142,7 +142,8 @@
     "tiny-async-pool": "^2.1.0",
     "typeorm": "^1.1.4",
     "winston": "^3.6.0",
-    "winston-daily-rotate-file": "^5.0.0"
+    "winston-daily-rotate-file": "^5.0.0",
+    "yup": "^0.32.11"
   },
   "devDependencies": {
     "@jest/test-sequencer": "^30.5.2",
