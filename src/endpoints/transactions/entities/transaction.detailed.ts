@@ -51,6 +51,6 @@ export class TransactionDetailed extends Transaction {
   @ApiProperty({ type: String, nullable: true })
   relayedVersion: string | undefined = undefined;
 
-  @ApiProperty({ type: String, nullable: true })
+  @ApiProperty({ type: String, nullable: true, required: false })
   searchAfter: string | undefined = undefined;
 }

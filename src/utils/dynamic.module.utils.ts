@@ -76,15 +76,18 @@ export class DynamicModuleUtils {
     return {
       provide: 'PUBSUB_SERVICE',
       useFactory: (apiConfigService: ApiConfigService) => {
+        const redisOptions = {
+          host: apiConfigService.getRedisUrl(),
+          port: 6379,
+          protocol: 2,
+          retryDelay: 1000,
+          retryAttempts: 10,
+          retryStrategy: () => 1000,
+        };
+
         const clientOptions: ClientOptions = {
           transport: Transport.REDIS,
-          options: {
-            host: apiConfigService.getRedisUrl(),
-            port: 6379,
-            retryDelay: 1000,
-            retryAttempts: 10,
-            retryStrategy: () => 1000,
-          },
+          options: redisOptions,
         };
 
         return ClientProxyFactory.create(clientOptions);

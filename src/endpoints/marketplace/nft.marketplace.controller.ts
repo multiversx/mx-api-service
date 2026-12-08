@@ -1,6 +1,6 @@
 import { ParseAddressPipe, ParseCollectionPipe, ParseEnumPipe } from "@multiversx/sdk-nestjs-common";
 import { Controller, DefaultValuePipe, Get, NotFoundException, Param, ParseIntPipe, Query } from "@nestjs/common";
-import { ApiExcludeEndpoint, ApiOkResponse, ApiOperation, ApiQuery, ApiTags } from "@nestjs/swagger";
+import { ApiExcludeEndpoint, ApiOkResponse, ApiOperation, ApiParam, ApiQuery, ApiTags } from "@nestjs/swagger";
 import { QueryPagination } from "src/common/entities/query.pagination";
 import { AccountAuctionStats } from "./entities/account.auction.stats";
 import { Auction } from "./entities/account.auctions";
@@ -96,7 +96,7 @@ export class NftMarketplaceController {
   @Get('/accounts/:address/auctions/count')
   @ApiOperation({ summary: 'Address auctions count', description: 'Returns total running auctions count for a specific address ' })
   @ApiOkResponse({ type: Number })
-  @ApiQuery({ name: 'address', description: 'Account address', required: true })
+  @ApiParam({ name: 'address', description: 'Account address', required: true })
   async getAccountAuctionsCount(
     @Param('address', ParseAddressPipe) address: string,
   ): Promise<number> {
@@ -116,7 +116,7 @@ export class NftMarketplaceController {
   @ApiOperation({ summary: 'Collection auctions', description: 'Returns all auctions for a specific collection ' })
   @ApiOkResponse({ type: [Auctions] })
   @ApiQuery({ name: 'size', description: 'Number of items to retrieve', required: false })
-  @ApiQuery({ name: 'collection', description: 'Collection identifier', required: true })
+  @ApiParam({ name: 'collection', description: 'Collection identifier', required: true })
   async getCollectionAuctions(
     @Param('collection', ParseCollectionPipe) collection: string,
     @Query("size", new DefaultValuePipe(25), ParseIntPipe) size: number,
@@ -127,7 +127,7 @@ export class NftMarketplaceController {
   @Get('/collections/:collection/auctions/count')
   @ApiOperation({ summary: 'Collection auctions count', description: 'Returns total running auctions count for a specific collection ' })
   @ApiOkResponse({ type: Number })
-  @ApiQuery({ name: 'collection', description: 'Collection identifier', required: true })
+  @ApiParam({ name: 'collection', description: 'Collection identifier', required: true })
   async getCollectionAuctionsCount(
     @Param('collection', ParseCollectionPipe) collection: string,
   ): Promise<number> {

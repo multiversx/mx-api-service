@@ -124,7 +124,7 @@ describe('Marketplace Service', () => {
 
       jest.spyOn(service['graphQlService'], 'getNftServiceData').mockReturnValueOnce(Promise.resolve(null));
 
-      await expect(service.getAccountStats(address)).rejects.toThrowError(BadRequestException);
+      await expect(service.getAccountStats(address)).rejects.toThrow(BadRequestException);
       expect(graphQlService.getNftServiceData).toHaveBeenCalledWith(accountStatsQuery, { filters: { address } });
     });
   });
@@ -167,7 +167,7 @@ describe('Marketplace Service', () => {
 
       jest.spyOn(graphQlService, 'getNftServiceData').mockResolvedValueOnce(Promise.resolve(null));
 
-      await expect(service.getCollectionStats(filters)).rejects.toThrowError(BadRequestException);
+      await expect(service.getCollectionStats(filters)).rejects.toThrow(BadRequestException);
     });
   });
 

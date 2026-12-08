@@ -33,7 +33,7 @@ describe('API Config', () => {
         .spyOn(ConfigService.prototype, 'get')
         .mockImplementation(jest.fn(() => undefined));
 
-      expect(() => apiConfigService.getGatewayUrl()).toThrowError('No gateway urls present');
+      expect(() => apiConfigService.getGatewayUrl()).toThrow('No gateway urls present');
     });
   });
 
@@ -52,7 +52,7 @@ describe('API Config', () => {
         .spyOn(ConfigService.prototype, 'get')
         .mockImplementation(jest.fn(() => undefined));
 
-      expect(() => apiConfigService.getVerifierUrl()).toThrowError('No verifier url present');
+      expect(() => apiConfigService.getVerifierUrl()).toThrow('No verifier url present');
     });
   });
 
@@ -71,7 +71,7 @@ describe('API Config', () => {
         .spyOn(ConfigService.prototype, 'get')
         .mockImplementation(jest.fn(() => undefined));
 
-      expect(() => apiConfigService.getElasticUrl()).toThrowError('No elastic urls present');
+      expect(() => apiConfigService.getElasticUrl()).toThrow('No elastic urls present');
     });
   });
 
@@ -110,7 +110,7 @@ describe('API Config', () => {
         .spyOn(ConfigService.prototype, 'get')
         .mockImplementation(jest.fn(() => undefined));
 
-      expect(() => apiConfigService.getSocketUrl()).toThrowError('No socket url present');
+      expect(() => apiConfigService.getSocketUrl()).toThrow('No socket url present');
     });
   });
 
@@ -140,7 +140,7 @@ describe('API Config', () => {
         .spyOn(ConfigService.prototype, 'get')
         .mockImplementation(jest.fn(() => undefined));
 
-      expect(() => apiConfigService.getEsdtContractAddress()).toThrowError('No ESDT contract present');
+      expect(() => apiConfigService.getEsdtContractAddress()).toThrow('No ESDT contract present');
     });
   });
 
@@ -203,7 +203,7 @@ describe('API Config', () => {
         .spyOn(ConfigService.prototype, 'get')
         .mockImplementation(jest.fn(() => undefined));
 
-      expect(() => apiConfigService.getDelegationManagerContractAddress()).toThrowError('No delegation manager contract present');
+      expect(() => apiConfigService.getDelegationManagerContractAddress()).toThrow('No delegation manager contract present');
     });
   });
 
@@ -222,7 +222,7 @@ describe('API Config', () => {
         .spyOn(ConfigService.prototype, 'get')
         .mockImplementation(jest.fn(() => undefined));
 
-      expect(() => apiConfigService.getVmQueryUrl()).toThrowError('No gateway urls present');
+      expect(() => apiConfigService.getVmQueryUrl()).toThrow('No gateway urls present');
     });
   });
 
@@ -241,7 +241,7 @@ describe('API Config', () => {
         .spyOn(ConfigService.prototype, 'get')
         .mockImplementation(jest.fn(() => undefined));
 
-      expect(() => apiConfigService.getRedisUrl()).toThrowError('No redis url present');
+      expect(() => apiConfigService.getRedisUrl()).toThrow('No redis url present');
     });
   });
 
@@ -260,7 +260,7 @@ describe('API Config', () => {
         .spyOn(ConfigService.prototype, 'get')
         .mockImplementation(jest.fn(() => undefined));
 
-      expect(() => apiConfigService.getRabbitmqUrl()).toThrowError('No rabbitmq url present');
+      expect(() => apiConfigService.getRabbitmqUrl()).toThrow('No rabbitmq url present');
     });
   });
 
@@ -299,7 +299,7 @@ describe('API Config', () => {
         .spyOn(ConfigService.prototype, 'get')
         .mockImplementation(jest.fn(() => undefined));
 
-      expect(() => apiConfigService.getNetwork()).toThrowError('No network present');
+      expect(() => apiConfigService.getNetwork()).toThrow('No network present');
     });
   });
 
@@ -318,7 +318,7 @@ describe('API Config', () => {
         .spyOn(ConfigService.prototype, 'get')
         .mockImplementation(jest.fn(() => undefined));
 
-      expect(() => apiConfigService.getNetwork()).toThrowError('No network present');
+      expect(() => apiConfigService.getNetwork()).toThrow('No network present');
     });
   });
 
@@ -337,7 +337,7 @@ describe('API Config', () => {
         .spyOn(ConfigService.prototype, 'get')
         .mockImplementation(jest.fn(() => undefined));
 
-      expect(() => apiConfigService.getNetwork()).toThrowError('No network present');
+      expect(() => apiConfigService.getNetwork()).toThrow('No network present');
     });
   });
 
@@ -527,7 +527,7 @@ describe('API Config', () => {
         .spyOn(ConfigService.prototype, 'get')
         .mockImplementation(jest.fn(() => undefined));
 
-      expect(() => apiConfigService.getProvidersUrl()).toThrowError('No providers url present');
+      expect(() => apiConfigService.getProvidersUrl()).toThrow('No providers url present');
     });
   });
 
@@ -546,7 +546,7 @@ describe('API Config', () => {
         .spyOn(ConfigService.prototype, 'get')
         .mockImplementation(jest.fn(() => undefined));
 
-      expect(() => apiConfigService.getTempUrl()).toThrowError('No tmp url present');
+      expect(() => apiConfigService.getTempUrl()).toThrow('No tmp url present');
     });
   });
 
@@ -643,7 +643,7 @@ describe('API Config', () => {
         .spyOn(ConfigService.prototype, 'get')
         .mockImplementation(jest.fn(() => undefined));
 
-      expect(() => apiConfigService.getIsCacheWarmerCronActive()).toThrowError('No cron.cacheWarmer flag present');
+      expect(() => apiConfigService.getIsCacheWarmerCronActive()).toThrow('No cron.cacheWarmer flag present');
     });
   });
 
@@ -662,7 +662,7 @@ describe('API Config', () => {
         .spyOn(ConfigService.prototype, 'get')
         .mockImplementation(jest.fn(() => undefined));
 
-      expect(() => apiConfigService.getIsQueueWorkerCronActive()).toThrowError('No queue worker cron flag present');
+      expect(() => apiConfigService.getIsQueueWorkerCronActive()).toThrow('No queue worker cron flag present');
     });
   });
 
@@ -741,7 +741,7 @@ describe('API Config', () => {
         .spyOn(ConfigService.prototype, 'get')
         .mockImplementation(jest.fn(() => undefined));
 
-      expect(() => apiConfigService.getIsPublicApiActive()).toThrowError('No api.public flag present');
+      expect(() => apiConfigService.getIsPublicApiActive()).toThrow('No api.public flag present');
     });
   });
 
@@ -760,7 +760,7 @@ describe('API Config', () => {
         .spyOn(ConfigService.prototype, 'get')
         .mockImplementation(jest.fn(() => undefined));
 
-      expect(() => apiConfigService.getIsPrivateApiActive()).toThrowError('No api.private flag present');
+      expect(() => apiConfigService.getIsPrivateApiActive()).toThrow('No api.private flag present');
     });
   });
 
@@ -810,7 +810,7 @@ describe('API Config', () => {
         .spyOn(ConfigService.prototype, 'get')
         .mockImplementation(jest.fn(() => undefined));
 
-      expect(() => apiConfigService.getDatabaseHost()).toThrowError('No database.host present');
+      expect(() => apiConfigService.getDatabaseHost()).toThrow('No database.host present');
     });
   });
 
@@ -829,7 +829,7 @@ describe('API Config', () => {
         .spyOn(ConfigService.prototype, 'get')
         .mockImplementation(jest.fn(() => undefined));
 
-      expect(() => apiConfigService.getDatabasePort()).toThrowError('No database.port present');
+      expect(() => apiConfigService.getDatabasePort()).toThrow('No database.port present');
     });
   });
 
@@ -870,7 +870,7 @@ describe('API Config', () => {
         .spyOn(ConfigService.prototype, 'get')
         .mockImplementation(jest.fn(() => undefined));
 
-      expect(() => apiConfigService.getDatabaseName()).toThrowError('No database.database present');
+      expect(() => apiConfigService.getDatabaseName()).toThrow('No database.database present');
     });
   });
 
@@ -909,7 +909,7 @@ describe('API Config', () => {
         .spyOn(ConfigService.prototype, 'get')
         .mockImplementation(jest.fn(() => undefined));
 
-      expect(() => apiConfigService.getImageWidth()).toThrowError('No imageWidth present');
+      expect(() => apiConfigService.getImageWidth()).toThrow('No imageWidth present');
     });
   });
 
@@ -928,7 +928,7 @@ describe('API Config', () => {
         .spyOn(ConfigService.prototype, 'get')
         .mockImplementation(jest.fn(() => undefined));
 
-      expect(() => apiConfigService.getImageHeight()).toThrowError('No imageHeight present');
+      expect(() => apiConfigService.getImageHeight()).toThrow('No imageHeight present');
     });
   });
 
@@ -947,7 +947,7 @@ describe('API Config', () => {
         .spyOn(ConfigService.prototype, 'get')
         .mockImplementation(jest.fn(() => undefined));
 
-      expect(() => apiConfigService.getImageType()).toThrowError('No imageType present');
+      expect(() => apiConfigService.getImageType()).toThrow('No imageType present');
     });
   });
 
@@ -966,7 +966,7 @@ describe('API Config', () => {
         .spyOn(ConfigService.prototype, 'get')
         .mockImplementation(jest.fn(() => undefined));
 
-      expect(() => apiConfigService.getAwsS3Secret()).toThrowError('No s3Secret present');
+      expect(() => apiConfigService.getAwsS3Secret()).toThrow('No s3Secret present');
     });
   });
 
@@ -985,7 +985,7 @@ describe('API Config', () => {
         .spyOn(ConfigService.prototype, 'get')
         .mockImplementation(jest.fn(() => undefined));
 
-      expect(() => apiConfigService.getAwsS3Bucket()).toThrowError('No s3Bucket present');
+      expect(() => apiConfigService.getAwsS3Bucket()).toThrow('No s3Bucket present');
     });
   });
 
@@ -1004,7 +1004,7 @@ describe('API Config', () => {
         .spyOn(ConfigService.prototype, 'get')
         .mockImplementation(jest.fn(() => undefined));
 
-      expect(() => apiConfigService.getAwsS3Region()).toThrowError('No s3Region present');
+      expect(() => apiConfigService.getAwsS3Region()).toThrow('No s3Region present');
     });
   });
 
@@ -1023,7 +1023,7 @@ describe('API Config', () => {
         .spyOn(ConfigService.prototype, 'get')
         .mockImplementation(jest.fn(() => undefined));
 
-      expect(() => apiConfigService.getAwsS3KeyId()).toThrowError('No s3KeyId present');
+      expect(() => apiConfigService.getAwsS3KeyId()).toThrow('No s3KeyId present');
     });
   });
 
@@ -1042,7 +1042,7 @@ describe('API Config', () => {
         .spyOn(ConfigService.prototype, 'get')
         .mockImplementation(jest.fn(() => undefined));
 
-      expect(() => apiConfigService.getMetaChainShardId()).toThrowError('No metaChainShardId present');
+      expect(() => apiConfigService.getMetaChainShardId()).toThrow('No metaChainShardId present');
     });
   });
 
@@ -1082,7 +1082,7 @@ describe('API Config', () => {
         .spyOn(ConfigService.prototype, 'get')
         .mockImplementation(jest.fn(() => undefined));
 
-      expect(() => apiConfigService.getInflationAmounts()).toThrowError('No inflation amounts present');
+      expect(() => apiConfigService.getInflationAmounts()).toThrow('No inflation amounts present');
     });
   });
 
@@ -1101,7 +1101,7 @@ describe('API Config', () => {
         .spyOn(ConfigService.prototype, 'get')
         .mockImplementation(jest.fn(() => undefined));
 
-      expect(() => apiConfigService.getMediaUrl()).toThrowError('No media url present');
+      expect(() => apiConfigService.getMediaUrl()).toThrow('No media url present');
     });
   });
 
@@ -1140,7 +1140,7 @@ describe('API Config', () => {
         .spyOn(ConfigService.prototype, 'get')
         .mockImplementation(jest.fn(() => undefined));
 
-      expect(() => apiConfigService.getSecurityAdmins()).toThrowError('No security admins value present');
+      expect(() => apiConfigService.getSecurityAdmins()).toThrow('No security admins value present');
     });
   });
 
@@ -1159,7 +1159,7 @@ describe('API Config', () => {
         .spyOn(ConfigService.prototype, 'get')
         .mockImplementation(jest.fn(() => undefined));
 
-      expect(() => apiConfigService.getJwtSecret()).toThrowError('No jwtSecret present');
+      expect(() => apiConfigService.getJwtSecret()).toThrow('No jwtSecret present');
     });
   });
 
@@ -1238,7 +1238,7 @@ describe('API Config', () => {
         .spyOn(ConfigService.prototype, 'get')
         .mockImplementation(jest.fn(() => undefined));
 
-      expect(() => apiConfigService.getMockPath()).toThrowError('No mock path value present');
+      expect(() => apiConfigService.getMockPath()).toThrow('No mock path value present');
     });
   });
 
@@ -1317,7 +1317,7 @@ describe('API Config', () => {
         .spyOn(ConfigService.prototype, 'get')
         .mockImplementation(jest.fn(() => undefined));
 
-      expect(() => apiConfigService.getExchangeServiceUrlMandatory()).toThrowError('No exchange service url present');
+      expect(() => apiConfigService.getExchangeServiceUrlMandatory()).toThrow('No exchange service url present');
     });
   });
 
@@ -1336,7 +1336,7 @@ describe('API Config', () => {
         .spyOn(ConfigService.prototype, 'get')
         .mockImplementation(jest.fn(() => false));
 
-      expect(() => apiConfigService.getDatabaseType()).toThrowError('No database.type present');
+      expect(() => apiConfigService.getDatabaseType()).toThrow('No database.type present');
     });
   });
 
@@ -1355,7 +1355,7 @@ describe('API Config', () => {
         .spyOn(ConfigService.prototype, 'get')
         .mockImplementation(jest.fn(() => false));
 
-      expect(() => apiConfigService.getEventsNotifierExchange()).toThrowError('No events notifier exchange present');
+      expect(() => apiConfigService.getEventsNotifierExchange()).toThrow('No events notifier exchange present');
     });
   });
 
@@ -1374,7 +1374,7 @@ describe('API Config', () => {
         .spyOn(ConfigService.prototype, 'get')
         .mockImplementation(jest.fn(() => false));
 
-      expect(() => apiConfigService.getEventsNotifierUrl()).toThrowError('No events notifier url present');
+      expect(() => apiConfigService.getEventsNotifierUrl()).toThrow('No events notifier url present');
     });
   });
 
@@ -1393,7 +1393,7 @@ describe('API Config', () => {
         .spyOn(ConfigService.prototype, 'get')
         .mockImplementation(jest.fn(() => undefined));
 
-      expect(() => apiConfigService.getEventsNotifierFeaturePort()).toThrowError('No events notifier port present');
+      expect(() => apiConfigService.getEventsNotifierFeaturePort()).toThrow('No events notifier port present');
     });
   });
 
@@ -1472,7 +1472,7 @@ describe('API Config', () => {
         .spyOn(ConfigService.prototype, 'get')
         .mockImplementation(jest.fn(() => false));
 
-      expect(() => apiConfigService.getDatabaseUrl()).toThrowError('No database.url present');
+      expect(() => apiConfigService.getDatabaseUrl()).toThrow('No database.url present');
     });
   });
 
@@ -1531,7 +1531,7 @@ describe('API Config', () => {
         .spyOn(ConfigService.prototype, 'get')
         .mockImplementation(jest.fn(() => undefined));
 
-      expect(() => apiConfigService.getDataApiServiceUrl()).toThrowError('No data-api service url present');
+      expect(() => apiConfigService.getDataApiServiceUrl()).toThrow('No data-api service url present');
     });
   });
 
@@ -1550,7 +1550,7 @@ describe('API Config', () => {
         .spyOn(ConfigService.prototype, 'get')
         .mockImplementation(jest.fn(() => undefined));
 
-      expect(() => apiConfigService.getMarketplaceServiceUrl()).toThrowError('No marketplace service url present');
+      expect(() => apiConfigService.getMarketplaceServiceUrl()).toThrow('No marketplace service url present');
     });
   });
 
@@ -1596,7 +1596,7 @@ describe('API Config', () => {
         .spyOn(ConfigService.prototype, 'get')
         .mockImplementation(jest.fn(() => undefined));
 
-      expect(() => apiConfigService.getStakingV4CronExpression()).toThrowError('No staking V4 cron expression present');
+      expect(() => apiConfigService.getStakingV4CronExpression()).toThrow('No staking V4 cron expression present');
     });
   });
 
@@ -1615,7 +1615,7 @@ describe('API Config', () => {
         .spyOn(ConfigService.prototype, 'get')
         .mockImplementation(jest.fn(() => undefined));
 
-      expect(() => apiConfigService.getDelegationUrl()).toThrowError('No delegation url present');
+      expect(() => apiConfigService.getDelegationUrl()).toThrow('No delegation url present');
     });
   });
 
@@ -1634,7 +1634,7 @@ describe('API Config', () => {
         .spyOn(ConfigService.prototype, 'get')
         .mockImplementation(jest.fn(() => undefined));
 
-      expect(() => apiConfigService.getSelfUrl()).toThrowError('No self url present');
+      expect(() => apiConfigService.getSelfUrl()).toThrow('No self url present');
     });
   });
 
