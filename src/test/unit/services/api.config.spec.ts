@@ -1680,7 +1680,7 @@ describe('API Config', () => {
         .spyOn(ConfigService.prototype, "get")
         .mockImplementation(jest.fn(() => 'kafka'));
 
-      expect(() => apiConfigService.getWebsocketSubscriptionDataSource()).toThrowError("Invalid features.websocketSubscription.dataSource 'kafka'");
+      expect(() => apiConfigService.getWebsocketSubscriptionDataSource()).toThrow("Invalid features.websocketSubscription.dataSource 'kafka'");
     });
   });
 });
