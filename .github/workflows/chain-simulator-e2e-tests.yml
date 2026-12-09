@@ -54,7 +54,7 @@ jobs:
 
       - name: Start API
         run: |
-          npm run start:mainnet:e2e &
+          npm run start:mainnet:e2e > api.log 2>&1 &
           sleep 10 # Wait a little more to ensure the API is fully up
       
       - name: Prepare Test Data
@@ -62,6 +62,13 @@ jobs:
 
       - name: Run e2e tests
         run: npm run test:cs-e2e
+
+      - name: Upload API logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-log
+          path: api.log
 
       - name: Stop API after tests
         run: |
