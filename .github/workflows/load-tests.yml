@@ -119,6 +119,9 @@ jobs:
 
   compare-results:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
 
     needs: [test-base, test-head]
     steps:
