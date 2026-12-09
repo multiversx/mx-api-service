@@ -1,7 +1,7 @@
 import { MetricsService } from '@multiversx/sdk-nestjs-monitoring';
 import { forwardRef, Inject, Injectable } from "@nestjs/common";
 import { OnEvent } from '@nestjs/event-emitter';
-import { register, Histogram, Gauge, Counter } from 'prom-client';
+import { Histogram, Gauge, Counter } from 'prom-client';
 import { ApiConfigService } from "src/common/api-config/api.config.service";
 import { GatewayService } from "../gateway/gateway.service";
 import { ProtocolService } from "../protocol/protocol.service";
@@ -237,10 +237,7 @@ export class ApiMetricsService {
       }
     }
 
-    const baseMetrics = await this.metricsService.getMetrics();
-    const currentMetrics = await register.metrics();
-
-    return baseMetrics + '\n' + currentMetrics;
+    return await this.metricsService.getMetrics();
   }
 
   private async getCurrentNonces(): Promise<number[]> {

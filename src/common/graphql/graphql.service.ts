@@ -2,7 +2,6 @@ import { Injectable } from "@nestjs/common";
 import { ApiConfigService } from "../api-config/api.config.service";
 import { GraphQLClient } from 'graphql-request';
 import { OriginLogger } from "@multiversx/sdk-nestjs-common";
-import fetch, { RequestInit } from 'node-fetch';
 
 @Injectable()
 export class GraphQlService {
@@ -62,12 +61,6 @@ export class GraphQlService {
   }
 
   private createFetchWithTimeout(timeout: number) {
-    return (url: string, init?: RequestInit) => {
-      const controller = new AbortController();
-      const id = setTimeout(() => controller.abort(), timeout);
-      const initWithSignal = { ...init, signal: controller.signal };
-
-      return fetch(url, initWithSignal).finally(() => clearTimeout(id));
-    };
+    return (input: RequestInfo | URL, init?: RequestInit) => fetch(input, { ...init, signal: AbortSignal.timeout(timeout) });
   }
 }

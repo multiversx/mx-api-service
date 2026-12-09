@@ -579,7 +579,7 @@ describe('Token Service', () => {
 
       const result = await tokenService.getTokenMarketCap();
 
-      expect(rawValueMock).toBeCalledTimes(0);
+      expect(rawValueMock).toHaveBeenCalledTimes(0);
       expect(result).toStrictEqual(1000000);
     });
   });

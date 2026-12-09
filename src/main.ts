@@ -9,7 +9,6 @@ import { CacheWarmerModule } from './crons/cache.warmer/cache.warmer.module';
 import { MicroserviceOptions, Transport } from '@nestjs/microservices';
 import { INestApplication, Logger, NestInterceptor } from '@nestjs/common';
 import { WINSTON_MODULE_NEST_PROVIDER } from 'nest-winston';
-import { RedisClient } from 'redis';
 import { TransactionProcessorModule } from './crons/transaction.processor/transaction.processor.module';
 import { PubSubListenerModule } from './common/pubsub/pub.sub.listener.module';
 import { NestExpressApplication } from '@nestjs/platform-express';
@@ -68,6 +67,7 @@ async function bootstrap() {
           options: {
             host: apiConfigService.getRedisUrl(),
             port: 6379,
+            protocol: 2,
             retryAttempts: 100,
             retryDelay: 1000,
             retryStrategy: () => 1000,
@@ -154,6 +154,7 @@ async function bootstrap() {
       options: {
         host: apiConfigService.getRedisUrl(),
         port: 6379,
+        protocol: 2,
         retryAttempts: 100,
         retryDelay: 1000,
         retryStrategy: () => 1000,
@@ -365,23 +366,3 @@ async function configureCacheWarmerApp(cacheWarmerApp: INestApplication<any>, ap
 
 // eslint-disable-next-line @typescript-eslint/no-floating-promises
 bootstrap();
-
-RedisClient.prototype.on_error = function (err: any) {
-  if (this.closing) {
-    return;
-  }
-
-  err.message =
-    'Redis connection to ' + this.address + ' failed - ' + err.message;
-  // debug(err.message);
-  this.connected = false;
-  this.ready = false;
-
-  // Only emit the error if the retry_strategy option is not set
-  if (!this.options.retry_strategy) {
-    // this.emit('error', err);
-  }
-  // 'error' events get turned into exceptions if they aren't listened for. If the user handled this error
-  // then we should try to reconnect.
-  this.connection_gone('error', err);
-};
