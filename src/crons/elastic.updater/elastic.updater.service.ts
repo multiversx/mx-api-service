@@ -99,7 +99,8 @@ export class ElasticUpdaterService {
       }
     }
 
-    for await (const _ of asyncPool(5, itemsToUpdate, async item => await this.updateMetadataForToken(item.identifier, item.metadata))) {
+    const metadataUpdates = asyncPool(5, itemsToUpdate, async item => await this.updateMetadataForToken(item.identifier, item.metadata));
+    for await (const _ of metadataUpdates) {
     }
   }
 
@@ -132,7 +133,8 @@ export class ElasticUpdaterService {
       }
     }
 
-    for await (const _ of asyncPool(5, itemsToUpdate, async item => await this.updateMediaForToken(item.identifier, item.media))) {
+    const mediaUpdates = asyncPool(5, itemsToUpdate, async item => await this.updateMediaForToken(item.identifier, item.media));
+    for await (const _ of mediaUpdates) {
     }
   }
 
@@ -153,7 +155,8 @@ export class ElasticUpdaterService {
       }
     }
 
-    for await (const _ of asyncPool(5, itemsToUpdate, async item => await this.updateIsWhitelistedStorageForToken(item.identifier, item.isWhitelistedStorage))) {
+    const whitelistedStorageUpdates = asyncPool(5, itemsToUpdate, async item => await this.updateIsWhitelistedStorageForToken(item.identifier, item.isWhitelistedStorage));
+    for await (const _ of whitelistedStorageUpdates) {
     }
   }
 

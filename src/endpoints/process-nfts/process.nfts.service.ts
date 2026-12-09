@@ -77,11 +77,13 @@ export class ProcessNftsService {
       result[nft.identifier] = false;
     }
 
-    for await (const [identifier, processed] of asyncPool(
+    const processJobs = asyncPool(
       this.apiConfigService.getPoolLimit(),
       nfts,
       async (nft: Nft) => [nft.identifier, await this.nftWorkerService.addProcessNftQueueJob(nft, settings)] as const
-    )) {
+    );
+
+    for await (const [identifier, processed] of processJobs) {
       result[identifier] = processed;
     }
 
