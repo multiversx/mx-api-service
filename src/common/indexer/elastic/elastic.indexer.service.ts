@@ -1028,11 +1028,8 @@ export class ElasticIndexerService implements IndexerInterface {
     const query = ElasticQuery.create()
       .withPagination({ from: 0, size: 10000 })
       .withSort([
-        { name: 'timestamp', order: ElasticSortOrder.descending },
-        { name: 'timestampMs', order: ElasticSortOrder.descending, missing: 0 },
-        { name: 'token', order: ElasticSortOrder.descending },
+        { name: 'address', order: ElasticSortOrder.ascending },
         { name: 'tokenNonce', order: ElasticSortOrder.ascending, missing: 0 },
-        { name: 'address', order: ElasticSortOrder.descending },
       ])
       .withMustMatchCondition('token', identifier, QueryOperator.AND);
 
