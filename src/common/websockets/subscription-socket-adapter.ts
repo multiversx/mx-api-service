@@ -1,6 +1,6 @@
 import { INestApplicationContext } from '@nestjs/common';
 import { IoAdapter } from '@nestjs/platform-socket.io';
-import { ServerOptions } from 'socket.io';
+import { Server, ServerOptions } from 'socket.io';
 
 export class SubscriptionSocketAdapter extends IoAdapter {
   constructor(
@@ -10,7 +10,7 @@ export class SubscriptionSocketAdapter extends IoAdapter {
     super(app);
   }
 
-  createIOServer(port: number, options?: ServerOptions & { namespace?: string, server?: any }) {
+  createIOServer(port: number | undefined, options?: ServerOptions): Server {
     if (this.compressionThreshold === undefined) {
       return super.createIOServer(port, options);
     }
@@ -19,6 +19,6 @@ export class SubscriptionSocketAdapter extends IoAdapter {
     return super.createIOServer(port, {
       ...options,
       perMessageDeflate: { threshold: this.compressionThreshold },
-    });
+    } as ServerOptions);
   }
 }
