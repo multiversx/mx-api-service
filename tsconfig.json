@@ -8,6 +8,7 @@
     "experimentalDecorators": true,
     "allowSyntheticDefaultImports": true,
     "target": "es2022",
+    "lib": ["es2022", "dom", "dom.iterable", "dom.asynciterable", "esnext.array"],
     "sourceMap": true,
     "outDir": "./dist",
     "baseUrl": "./",

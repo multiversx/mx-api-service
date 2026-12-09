@@ -72,18 +72,13 @@ export class ProcessNftsService {
   public async processCollection(collection: string, settings: ProcessNftSettings): Promise<{ [key: string]: boolean }> {
     const nfts = await this.nftService.getNfts({ from: 0, size: 10000 }, { collection });
 
-    const results = await asyncPool(
+    const processed = new Map(await Array.fromAsync(asyncPool(
       this.apiConfigService.getPoolLimit(),
       nfts,
-      async (nft: Nft) => await this.nftWorkerService.addProcessNftQueueJob(nft, settings)
-    );
+      async (nft: Nft) => [nft.identifier, await this.nftWorkerService.addProcessNftQueueJob(nft, settings)] as const
+    )));
 
-    const result: { [key: string]: boolean } = {};
-    for (const [index, nft] of nfts.entries()) {
-      result[nft.identifier] = results[index];
-    }
-
-    return result;
+    return Object.fromEntries(nfts.map(nft => [nft.identifier, processed.get(nft.identifier) ?? false]));
   }
 
   public async processNft(identifier: string, settings: ProcessNftSettings): Promise<boolean> {

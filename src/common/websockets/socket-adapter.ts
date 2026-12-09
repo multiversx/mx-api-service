@@ -9,7 +9,7 @@ export class SocketAdapter extends IoAdapter {
       server?: any;
     },
   ) {
-    const server = super.createIOServer(port, { ...options, cors: true });
+    const server = super.createIOServer(port, { ...options, cors: { origin: '*' } } as ServerOptions);
     return server;
   }
 }
