@@ -99,9 +99,7 @@ export class ElasticUpdaterService {
       }
     }
 
-    const metadataUpdates = asyncPool(5, itemsToUpdate, async item => await this.updateMetadataForToken(item.identifier, item.metadata));
-    for await (const _ of metadataUpdates) {
-    }
+    await Array.fromAsync(asyncPool(5, itemsToUpdate, async item => await this.updateMetadataForToken(item.identifier, item.metadata)));
   }
 
   private async updateMediaForTokens(items: { identifier: string, media: NftMedia[] }[]): Promise<void> {
@@ -133,9 +131,7 @@ export class ElasticUpdaterService {
       }
     }
 
-    const mediaUpdates = asyncPool(5, itemsToUpdate, async item => await this.updateMediaForToken(item.identifier, item.media));
-    for await (const _ of mediaUpdates) {
-    }
+    await Array.fromAsync(asyncPool(5, itemsToUpdate, async item => await this.updateMediaForToken(item.identifier, item.media)));
   }
 
   private async updateIsWhitelistedStorageForTokens(items: { identifier: string, uris: string[] | undefined, isWhitelistedStorage: boolean | undefined }[]): Promise<void> {
@@ -155,9 +151,7 @@ export class ElasticUpdaterService {
       }
     }
 
-    const whitelistedStorageUpdates = asyncPool(5, itemsToUpdate, async item => await this.updateIsWhitelistedStorageForToken(item.identifier, item.isWhitelistedStorage));
-    for await (const _ of whitelistedStorageUpdates) {
-    }
+    await Array.fromAsync(asyncPool(5, itemsToUpdate, async item => await this.updateIsWhitelistedStorageForToken(item.identifier, item.isWhitelistedStorage)));
   }
 
   private async updateIsWhitelistedStorageForToken(identifier: string, isWhitelistedStorage: boolean): Promise<void> {
