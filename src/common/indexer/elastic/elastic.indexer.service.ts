@@ -1005,9 +1005,15 @@ export class ElasticIndexerService implements IndexerInterface {
       ])
       .withMustExistCondition('identifier')
       .withMustMultiShouldCondition([EsdtType.NonFungibleESDT, EsdtType.SemiFungibleESDT, EsdtType.MetaESDT], type => QueryType.Match('type', type))
-      .withPagination({ from: 0, size: 10000 });
+      .withPagination({ from: 0, size: 10000 })
+      .withSort([
+        { name: 'timestamp', order: ElasticSortOrder.descending },
+        { name: 'timestampMs', order: ElasticSortOrder.descending, missing: 0 },
+        { name: 'token', order: ElasticSortOrder.descending },
+        { name: 'nonce', order: ElasticSortOrder.descending, missing: 0 },
+      ]);
 
-    return await this.elasticService.getScrollableList('tokens', 'identifier', query, action);
+    return await this.getAllWithSearchAfter('tokens', 'identifier', query, action);
   }
 
   async getEsdtAccountsCount(identifier: string): Promise<number> {
@@ -1021,9 +1027,25 @@ export class ElasticIndexerService implements IndexerInterface {
   async getAllAccountsWithToken(identifier: string, action: (items: any[]) => Promise<void>): Promise<void> {
     const query = ElasticQuery.create()
       .withPagination({ from: 0, size: 10000 })
+      .withSort([
+        { name: 'timestamp', order: ElasticSortOrder.descending },
+        { name: 'timestampMs', order: ElasticSortOrder.descending, missing: 0 },
+        { name: 'token', order: ElasticSortOrder.descending },
+        { name: 'tokenNonce', order: ElasticSortOrder.ascending, missing: 0 },
+        { name: 'address', order: ElasticSortOrder.descending },
+      ])
       .withMustMatchCondition('token', identifier, QueryOperator.AND);
 
-    return await this.elasticService.getScrollableList('accountsesdt', 'id', query, action);
+    return await this.getAllWithSearchAfter('accountsesdt', 'id', query, action);
+  }
+
+  private async getAllWithSearchAfter(collection: string, key: string, query: ElasticQuery, action: (items: any[]) => Promise<void>): Promise<void> {
+    let items = await this.elasticService.getList(collection, key, query);
+
+    while (items.length > 0) {
+      await action(items);
+      items = await this.elasticService.getList(collection, key, query, items[items.length - 1].searchAfter);
+    }
   }
 
   async getPublicKeys(shard: number, epoch: number): Promise<string[] | undefined> {
@@ -1204,11 +1226,16 @@ export class ElasticIndexerService implements IndexerInterface {
       .withMustMatchCondition('type', TokenType.FungibleESDT)
       .withFields(["name", "type", "currentOwner", "numDecimals", "properties", "timestamp", "ownersHistory", "paused"])
       .withMustNotExistCondition('identifier')
-      .withPagination({ from: 0, size: 1000 });
+      .withPagination({ from: 0, size: 1000 })
+      .withSort([
+        { name: 'timestamp', order: ElasticSortOrder.descending },
+        { name: 'timestampMs', order: ElasticSortOrder.descending, missing: 0 },
+        { name: 'token', order: ElasticSortOrder.descending },
+      ]);
 
     const allTokens: any[] = [];
 
-    await this.elasticService.getScrollableList(
+    await this.getAllWithSearchAfter(
       'tokens',
       'identifier',
       query,

@@ -95,11 +95,6 @@ export class EsCircuitBreakerProxy {
   }
 
   // eslint-disable-next-line require-await
-  async getScrollableList(index: string, id: string, query: ElasticQuery, action: (items: any[]) => Promise<void>): Promise<void> {
-    return this.withCircuitBreaker(() => this.elasticService.getScrollableList(index, id, query, action));
-  }
-
-  // eslint-disable-next-line require-await
   async get(url: string): Promise<any> {
     return this.withCircuitBreaker(() => this.elasticService.get(url));
   }

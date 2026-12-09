@@ -22,7 +22,6 @@ describe('EsCircuitBreakerProxy', () => {
       getCustomValue: jest.fn(),
       setCustomValue: jest.fn(),
       setCustomValues: jest.fn(),
-      getScrollableList: jest.fn(),
       get: jest.fn(),
       post: jest.fn(),
     } as any;
@@ -188,15 +187,6 @@ describe('EsCircuitBreakerProxy', () => {
 
       await proxy.setCustomValues('test', 'id', values);
       expect(mockElasticService.setCustomValues).toHaveBeenCalledWith('test', 'id', values);
-    });
-
-    it('should proxy getScrollableList calls', async () => {
-      const mockAction = jest.fn();
-      mockElasticService.getScrollableList.mockResolvedValue(undefined);
-      const query = new ElasticQuery();
-
-      await proxy.getScrollableList('test', 'id', query, mockAction);
-      expect(mockElasticService.getScrollableList).toHaveBeenCalledWith('test', 'id', query, mockAction);
     });
 
     it('should proxy get calls', async () => {
