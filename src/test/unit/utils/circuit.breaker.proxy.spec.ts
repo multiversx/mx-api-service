@@ -192,7 +192,7 @@ describe('EsCircuitBreakerProxy', () => {
 
     it('should proxy getSearchAfterList calls', async () => {
       const mockAction = jest.fn();
-      const mockResult = { partial: false, failedShards: 0 };
+      const mockResult = { partial: false, timedOut: false, maxFailedShards: 0 };
       mockElasticService.getSearchAfterList.mockResolvedValue(mockResult);
       const query = new ElasticQuery();
       const options = { allowPartialResults: true };
