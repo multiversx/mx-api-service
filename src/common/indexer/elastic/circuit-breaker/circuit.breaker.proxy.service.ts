@@ -1,5 +1,5 @@
 import { OriginLogger } from "@multiversx/sdk-nestjs-common";
-import { ElasticQuery, ElasticService } from "@multiversx/sdk-nestjs-elastic";
+import { ElasticQuery, ElasticSearchAfterOptions, ElasticSearchAfterResult, ElasticService } from "@multiversx/sdk-nestjs-elastic";
 import { Injectable, ServiceUnavailableException } from "@nestjs/common";
 import { ApiConfigService } from "../../../api-config/api.config.service";
 import { ApiService } from "@multiversx/sdk-nestjs-http";
@@ -92,6 +92,11 @@ export class EsCircuitBreakerProxy {
   // eslint-disable-next-line require-await
   async setCustomValues(index: string, id: string, values: Record<string, any>): Promise<void> {
     return this.withCircuitBreaker(() => this.elasticService.setCustomValues(index, id, values));
+  }
+
+  // eslint-disable-next-line require-await
+  async getSearchAfterList(index: string, id: string, query: ElasticQuery, action: (items: any[]) => Promise<void>, options?: ElasticSearchAfterOptions): Promise<ElasticSearchAfterResult> {
+    return this.withCircuitBreaker(() => this.elasticService.getSearchAfterList(index, id, query, action, options));
   }
 
   // eslint-disable-next-line require-await

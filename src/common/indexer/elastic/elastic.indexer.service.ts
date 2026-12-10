@@ -1013,7 +1013,7 @@ export class ElasticIndexerService implements IndexerInterface {
         { name: 'nonce', order: ElasticSortOrder.descending, missing: 0 },
       ]);
 
-    return await this.getAllWithSearchAfter('tokens', 'identifier', query, action);
+    await this.elasticService.getSearchAfterList('tokens', 'identifier', query, action);
   }
 
   async getEsdtAccountsCount(identifier: string): Promise<number> {
@@ -1033,16 +1033,7 @@ export class ElasticIndexerService implements IndexerInterface {
       ])
       .withMustMatchCondition('token', identifier, QueryOperator.AND);
 
-    return await this.getAllWithSearchAfter('accountsesdt', 'id', query, action);
-  }
-
-  private async getAllWithSearchAfter(collection: string, key: string, query: ElasticQuery, action: (items: any[]) => Promise<void>): Promise<void> {
-    let items = await this.elasticService.getList(collection, key, query);
-
-    while (items.length > 0) {
-      await action(items);
-      items = await this.elasticService.getList(collection, key, query, items[items.length - 1].searchAfter);
-    }
+    await this.elasticService.getSearchAfterList('accountsesdt', 'id', query, action);
   }
 
   async getPublicKeys(shard: number, epoch: number): Promise<string[] | undefined> {
@@ -1218,7 +1209,7 @@ export class ElasticIndexerService implements IndexerInterface {
     );
   }
 
-  async getAllFungibleTokens(): Promise<any[]> {
+  async getAllFungibleTokens(allowPartialResults = false): Promise<any[]> {
     const query = ElasticQuery.create()
       .withMustMatchCondition('type', TokenType.FungibleESDT)
       .withFields(["name", "type", "currentOwner", "numDecimals", "properties", "timestamp", "ownersHistory", "paused"])
@@ -1232,13 +1223,14 @@ export class ElasticIndexerService implements IndexerInterface {
 
     const allTokens: any[] = [];
 
-    await this.getAllWithSearchAfter(
+    await this.elasticService.getSearchAfterList(
       'tokens',
       'identifier',
       query,
       // @ts-ignore
       // eslint-disable-next-line require-await
       async tokens => allTokens.push(...tokens),
+      { allowPartialResults },
     );
 
     return allTokens;

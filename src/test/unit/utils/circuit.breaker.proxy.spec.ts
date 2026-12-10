@@ -22,6 +22,7 @@ describe('EsCircuitBreakerProxy', () => {
       getCustomValue: jest.fn(),
       setCustomValue: jest.fn(),
       setCustomValues: jest.fn(),
+      getSearchAfterList: jest.fn(),
       get: jest.fn(),
       post: jest.fn(),
     } as any;
@@ -187,6 +188,18 @@ describe('EsCircuitBreakerProxy', () => {
 
       await proxy.setCustomValues('test', 'id', values);
       expect(mockElasticService.setCustomValues).toHaveBeenCalledWith('test', 'id', values);
+    });
+
+    it('should proxy getSearchAfterList calls', async () => {
+      const mockAction = jest.fn();
+      const mockResult = { partial: false, failedShards: 0 };
+      mockElasticService.getSearchAfterList.mockResolvedValue(mockResult);
+      const query = new ElasticQuery();
+      const options = { allowPartialResults: true };
+
+      const result = await proxy.getSearchAfterList('test', 'id', query, mockAction, options);
+      expect(result).toEqual(mockResult);
+      expect(mockElasticService.getSearchAfterList).toHaveBeenCalledWith('test', 'id', query, mockAction, options);
     });
 
     it('should proxy get calls', async () => {
