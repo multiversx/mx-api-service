@@ -755,7 +755,7 @@ export class TokenService {
     );
   }
 
-  async getAllTokensRaw(allowPartialResults = false): Promise<TokenDetailed[]> {
+  async getAllTokensRaw(allowPartialResults: boolean = false): Promise<TokenDetailed[]> {
     if (this.apiConfigService.isTokensFetchFeatureEnabled()) {
       return await this.getAllTokensFromApi();
     }
@@ -781,7 +781,7 @@ export class TokenService {
     return tokens;
   }
 
-  private async fetchAllTokensWithoutDetails(allowPartialResults = false): Promise<TokenDetailed[]> {
+  private async fetchAllTokensWithoutDetails(allowPartialResults: boolean = false): Promise<TokenDetailed[]> {
     const startFungible = Date.now();
     const tokensProperties = await this.esdtService.getAllFungibleTokenProperties(allowPartialResults);
     const tokens = tokensProperties.map(properties => ApiUtils.mergeObjects(new TokenDetailed(), properties));

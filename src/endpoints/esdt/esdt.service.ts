@@ -188,7 +188,7 @@ export class EsdtService {
     return tokenProps;
   }
 
-  async getAllFungibleTokenProperties(allowPartialResults = false): Promise<TokenProperties[]> {
+  async getAllFungibleTokenProperties(allowPartialResults: boolean = false): Promise<TokenProperties[]> {
     if (!this.apiConfigService.getCollectionPropertiesFromGateway()) {
       return await this.getAllFungibleTokenPropertiesFromElastic(allowPartialResults);
     } else {
@@ -196,7 +196,7 @@ export class EsdtService {
     }
   }
 
-  async getAllFungibleTokenPropertiesFromElastic(allowPartialResults = false): Promise<TokenProperties[]> {
+  async getAllFungibleTokenPropertiesFromElastic(allowPartialResults: boolean = false): Promise<TokenProperties[]> {
     const elasticProperties = await this.elasticIndexerService.getAllFungibleTokens(allowPartialResults);
     return elasticProperties.map(property => this.mapEsdtTokenPropertiesFromElastic(property));
   }

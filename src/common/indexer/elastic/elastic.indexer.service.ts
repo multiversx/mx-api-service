@@ -1209,7 +1209,7 @@ export class ElasticIndexerService implements IndexerInterface {
     );
   }
 
-  async getAllFungibleTokens(allowPartialResults = false): Promise<any[]> {
+  async getAllFungibleTokens(allowPartialResults: boolean = false): Promise<any[]> {
     const query = ElasticQuery.create()
       .withMustMatchCondition('type', TokenType.FungibleESDT)
       .withFields(["name", "type", "currentOwner", "numDecimals", "properties", "timestamp", "ownersHistory", "paused"])
