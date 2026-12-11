@@ -22,7 +22,7 @@ describe('EsCircuitBreakerProxy', () => {
       getCustomValue: jest.fn(),
       setCustomValue: jest.fn(),
       setCustomValues: jest.fn(),
-      getScrollableList: jest.fn(),
+      getSearchAfterList: jest.fn(),
       get: jest.fn(),
       post: jest.fn(),
     } as any;
@@ -135,6 +135,23 @@ describe('EsCircuitBreakerProxy', () => {
       const result = await proxy.getCount('test', new ElasticQuery());
       expect(result).toBe(10);
     });
+
+    it('should not timeout getSearchAfterList, which spans many pages', async () => {
+      const timeout = 100;
+      mockApiConfigService.getElasticCircuitBreakerConfig.mockReturnValue({
+        ...defaultConfig,
+        durationThresholdMs: timeout,
+      });
+      proxy = new EsCircuitBreakerProxy(mockApiConfigService, mockElasticService, { post: jest.fn() } as any);
+
+      const mockResult = { partial: false, timedOut: false, maxFailedShards: 0 };
+      mockElasticService.getSearchAfterList.mockImplementation(() =>
+        new Promise(resolve => setTimeout(() => resolve(mockResult), timeout * 3))
+      );
+
+      const result = await proxy.getSearchAfterList('test', 'id', new ElasticQuery(), jest.fn());
+      expect(result).toBe(mockResult);
+    });
   });
 
   describe('Method Proxying', () => {
@@ -190,13 +207,16 @@ describe('EsCircuitBreakerProxy', () => {
       expect(mockElasticService.setCustomValues).toHaveBeenCalledWith('test', 'id', values);
     });
 
-    it('should proxy getScrollableList calls', async () => {
+    it('should proxy getSearchAfterList calls', async () => {
       const mockAction = jest.fn();
-      mockElasticService.getScrollableList.mockResolvedValue(undefined);
+      const mockResult = { partial: false, timedOut: false, maxFailedShards: 0 };
+      mockElasticService.getSearchAfterList.mockResolvedValue(mockResult);
       const query = new ElasticQuery();
+      const options = { allowPartialResults: true };
 
-      await proxy.getScrollableList('test', 'id', query, mockAction);
-      expect(mockElasticService.getScrollableList).toHaveBeenCalledWith('test', 'id', query, mockAction);
+      const result = await proxy.getSearchAfterList('test', 'id', query, mockAction, options);
+      expect(result).toEqual(mockResult);
+      expect(mockElasticService.getSearchAfterList).toHaveBeenCalledWith('test', 'id', query, mockAction, options);
     });
 
     it('should proxy get calls', async () => {
