@@ -24,7 +24,7 @@ export class EsCircuitBreakerProxy {
     FailureCountThreshold: ${this.config.failureCountThreshold}ms. FailureCountThreshold: ${this.config.failureCountThreshold}`);
   }
 
-  private async withCircuitBreaker<T>(operation: () => Promise<T>): Promise<T> {
+  private async withCircuitBreaker<T>(operation: () => Promise<T>, withTimeout: boolean = true): Promise<T> {
     if (!this.enabled) {
       return operation();
     }
@@ -41,14 +41,13 @@ export class EsCircuitBreakerProxy {
     }
 
     try {
-      const timeoutPromise = new Promise<never>((_, reject) => {
-        setTimeout(() => reject(new Error('Operation timed out')), this.config.durationThresholdMs);
-      });
-
-      const result = await Promise.race([operation(), timeoutPromise]);
+      const result = withTimeout ? await Promise.race([operation(), this.timeout()]) : await operation();
       this.failureCount = 0;
       return result;
     } catch (error) {
+      this.logger.error('Elastic operation failed');
+      this.logger.error(error);
+
       this.failureCount++;
       this.lastFailureTime = Date.now();
 
@@ -62,6 +61,12 @@ export class EsCircuitBreakerProxy {
 
       throw new ServiceUnavailableException();
     }
+  }
+
+  private timeout(): Promise<never> {
+    return new Promise((_, reject) => {
+      setTimeout(() => reject(new Error('Operation timed out')), this.config.durationThresholdMs);
+    });
   }
 
   // eslint-disable-next-line require-await
@@ -96,7 +101,7 @@ export class EsCircuitBreakerProxy {
 
   // eslint-disable-next-line require-await
   async getSearchAfterList(index: string, id: string, query: ElasticQuery, action: (items: any[]) => Promise<void>, options?: ElasticSearchAfterOptions): Promise<ElasticSearchAfterResult> {
-    return this.withCircuitBreaker(() => this.elasticService.getSearchAfterList(index, id, query, action, options));
+    return this.withCircuitBreaker(() => this.elasticService.getSearchAfterList(index, id, query, action, options), false);
   }
 
   // eslint-disable-next-line require-await

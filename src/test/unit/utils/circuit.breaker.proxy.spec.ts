@@ -135,6 +135,23 @@ describe('EsCircuitBreakerProxy', () => {
       const result = await proxy.getCount('test', new ElasticQuery());
       expect(result).toBe(10);
     });
+
+    it('should not timeout getSearchAfterList, which spans many pages', async () => {
+      const timeout = 100;
+      mockApiConfigService.getElasticCircuitBreakerConfig.mockReturnValue({
+        ...defaultConfig,
+        durationThresholdMs: timeout,
+      });
+      proxy = new EsCircuitBreakerProxy(mockApiConfigService, mockElasticService, { post: jest.fn() } as any);
+
+      const mockResult = { partial: false, timedOut: false, maxFailedShards: 0 };
+      mockElasticService.getSearchAfterList.mockImplementation(() =>
+        new Promise(resolve => setTimeout(() => resolve(mockResult), timeout * 3))
+      );
+
+      const result = await proxy.getSearchAfterList('test', 'id', new ElasticQuery(), jest.fn());
+      expect(result).toBe(mockResult);
+    });
   });
 
   describe('Method Proxying', () => {
