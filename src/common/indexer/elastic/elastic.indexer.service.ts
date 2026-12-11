@@ -1005,9 +1005,15 @@ export class ElasticIndexerService implements IndexerInterface {
       ])
       .withMustExistCondition('identifier')
       .withMustMultiShouldCondition([EsdtType.NonFungibleESDT, EsdtType.SemiFungibleESDT, EsdtType.MetaESDT], type => QueryType.Match('type', type))
-      .withPagination({ from: 0, size: 10000 });
+      .withPagination({ from: 0, size: 10000 })
+      .withSort([
+        { name: 'timestamp', order: ElasticSortOrder.descending },
+        { name: 'timestampMs', order: ElasticSortOrder.descending, missing: 0 },
+        { name: 'token', order: ElasticSortOrder.descending },
+        { name: 'nonce', order: ElasticSortOrder.descending, missing: 0 },
+      ]);
 
-    return await this.elasticService.getScrollableList('tokens', 'identifier', query, action);
+    await this.elasticService.getSearchAfterList('tokens', 'identifier', query, action);
   }
 
   async getEsdtAccountsCount(identifier: string): Promise<number> {
@@ -1021,9 +1027,13 @@ export class ElasticIndexerService implements IndexerInterface {
   async getAllAccountsWithToken(identifier: string, action: (items: any[]) => Promise<void>): Promise<void> {
     const query = ElasticQuery.create()
       .withPagination({ from: 0, size: 10000 })
+      .withSort([
+        { name: 'address', order: ElasticSortOrder.ascending },
+        { name: 'tokenNonce', order: ElasticSortOrder.ascending, missing: 0 },
+      ])
       .withMustMatchCondition('token', identifier, QueryOperator.AND);
 
-    return await this.elasticService.getScrollableList('accountsesdt', 'id', query, action);
+    await this.elasticService.getSearchAfterList('accountsesdt', 'id', query, action);
   }
 
   async getPublicKeys(shard: number, epoch: number): Promise<string[] | undefined> {
@@ -1199,22 +1209,29 @@ export class ElasticIndexerService implements IndexerInterface {
     );
   }
 
-  async getAllFungibleTokens(): Promise<any[]> {
+  async getAllFungibleTokens(allowPartialResults: boolean = false): Promise<any[]> {
     const query = ElasticQuery.create()
       .withMustMatchCondition('type', TokenType.FungibleESDT)
       .withFields(["name", "type", "currentOwner", "numDecimals", "properties", "timestamp", "ownersHistory", "paused"])
       .withMustNotExistCondition('identifier')
-      .withPagination({ from: 0, size: 1000 });
+      .withPagination({ from: 0, size: 1000 })
+      .withSort([
+        { name: 'timestamp', order: ElasticSortOrder.descending },
+        { name: 'timestampMs', order: ElasticSortOrder.descending, missing: 0 },
+        { name: 'token', order: ElasticSortOrder.descending },
+      ]);
 
     const allTokens: any[] = [];
 
-    await this.elasticService.getScrollableList(
+    await this.elasticService.getSearchAfterList(
       'tokens',
       'identifier',
       query,
-      // @ts-ignore
-      // eslint-disable-next-line require-await
-      async tokens => allTokens.push(...tokens),
+      tokens => {
+        allTokens.push(...tokens);
+        return Promise.resolve();
+      },
+      { allowPartialResults },
     );
 
     return allTokens;

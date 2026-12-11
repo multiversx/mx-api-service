@@ -750,18 +750,18 @@ export class TokenService {
   async getAllTokens(): Promise<TokenDetailed[]> {
     return await this.cachingService.getOrSet(
       CacheInfo.AllEsdtTokens.key,
-      async () => await this.getAllTokensRaw(),
+      async () => await this.getAllTokensRaw(true),
       CacheInfo.AllEsdtTokens.ttl,
     );
   }
 
-  async getAllTokensRaw(): Promise<TokenDetailed[]> {
+  async getAllTokensRaw(allowPartialResults: boolean = false): Promise<TokenDetailed[]> {
     if (this.apiConfigService.isTokensFetchFeatureEnabled()) {
       return await this.getAllTokensFromApi();
     }
 
     this.logger.log(`Starting to fetch all tokens`);
-    let tokens = await this.fetchAllTokensWithoutDetails();
+    let tokens = await this.fetchAllTokensWithoutDetails(allowPartialResults);
 
     await this.applyTokenDetails(tokens);
 
@@ -781,9 +781,9 @@ export class TokenService {
     return tokens;
   }
 
-  private async fetchAllTokensWithoutDetails(): Promise<TokenDetailed[]> {
+  private async fetchAllTokensWithoutDetails(allowPartialResults: boolean = false): Promise<TokenDetailed[]> {
     const startFungible = Date.now();
-    const tokensProperties = await this.esdtService.getAllFungibleTokenProperties();
+    const tokensProperties = await this.esdtService.getAllFungibleTokenProperties(allowPartialResults);
     const tokens = tokensProperties.map(properties => ApiUtils.mergeObjects(new TokenDetailed(), properties));
     this.logger.log(`Fetched ${tokens.length} fungible tokens in ${Date.now() - startFungible}ms`);
 
