@@ -1133,12 +1133,10 @@ export class TokenService {
   }
 
   private async getTotalAccounts(token: TokenDetailed): Promise<{ count: number, lastUpdatedAt: number } | undefined> {
-    const assets = await this.assetsService.getTokenAssets(token.identifier);
-    const hasAccountsExtra = !!assets && (!!assets.extraTokens || token.type === TokenType.MetaESDT);
-
-    const accounts = hasAccountsExtra
-      ? await this.cachingService.getRemote<number>(CacheInfo.TokenAccountsExtra(token.identifier).key)
-      : await this.getEsdtAccountsCount(token.identifier);
+    let accounts = await this.cachingService.getRemote<number>(CacheInfo.TokenAccountsExtra(token.identifier).key);
+    if (!accounts) {
+      accounts = await this.getEsdtAccountsCount(token.identifier);
+    }
 
     if (!accounts) {
       return undefined;
