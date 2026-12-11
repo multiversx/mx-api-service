@@ -1227,9 +1227,10 @@ export class ElasticIndexerService implements IndexerInterface {
       'tokens',
       'identifier',
       query,
-      // @ts-ignore
-      // eslint-disable-next-line require-await
-      async tokens => allTokens.push(...tokens),
+      tokens => {
+        allTokens.push(...tokens);
+        return Promise.resolve();
+      },
       { allowPartialResults },
     );
 

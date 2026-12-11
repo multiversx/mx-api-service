@@ -169,7 +169,7 @@ export class CacheWarmerService {
   @Cron('*/2 * * * *')
   @Lock({ name: 'All Tokens invalidations', verbose: true })
   async handleEsdtTokenInvalidations() {
-    const cachedTokens = await this.cachingService.get(CacheInfo.AllEsdtTokens.key);
+    const cachedTokens = await this.cachingService.get<TokenDetailed[]>(CacheInfo.AllEsdtTokens.key);
     const isCacheEmpty = !cachedTokens;
     const allowPartialResults = isCacheEmpty;
     const tokens = await this.tokenService.getAllTokensRaw(allowPartialResults);
