@@ -3,6 +3,7 @@ import { Test } from "@nestjs/testing";
 import { ApiConfigService } from "src/common/api-config/api.config.service";
 import { AssetsService } from "src/common/assets/assets.service";
 import { IndexerService } from "src/common/indexer/indexer.service";
+import { EventsFilter } from "src/endpoints/events/entities/events.filter";
 import { LockedAssetService } from "src/common/locked-asset/locked-asset.service";
 import { PersistenceService } from "src/common/persistence/persistence.service";
 import { PluginService } from "src/common/plugins/plugin.service";
@@ -38,6 +39,7 @@ describe('NftService', () => {
             getNftCount: jest.fn(),
             getAccountEsdtByIdentifiers: jest.fn(),
             getAccountsEsdtByCollection: jest.fn(),
+            getEventsCount: jest.fn(),
           },
         },
         {
@@ -139,6 +141,37 @@ describe('NftService', () => {
       const result = await service.getNftOwnersCountRaw(identifier);
 
       expect(result).toBeNull();
+    });
+  });
+
+  describe('isNftRemoved', () => {
+    const topics = ['434954454d2d626466356631', '1498ff'];
+
+    it('should look for burn and wipe events of the nft nonce in its collection', async () => {
+      jest.spyOn(indexerService, 'getEventsCount').mockResolvedValue(0);
+
+      await service.isNftRemoved('CITEM-bdf5f1-1498ff');
+
+      expect(indexerService.getEventsCount).toHaveBeenCalledWith(new EventsFilter({ identifier: 'ESDTNFTBurn', topics }));
+      expect(indexerService.getEventsCount).toHaveBeenCalledWith(new EventsFilter({ identifier: 'ESDTWipe', topics }));
+    });
+
+    it('should return true when the nft was burned', async () => {
+      jest.spyOn(indexerService, 'getEventsCount').mockImplementation(async filter => await Promise.resolve(filter.identifier === 'ESDTNFTBurn' ? 1 : 0));
+
+      expect(await service.isNftRemoved('CITEM-bdf5f1-1498ff')).toBe(true);
+    });
+
+    it('should return true when the nft was wiped', async () => {
+      jest.spyOn(indexerService, 'getEventsCount').mockImplementation(async filter => await Promise.resolve(filter.identifier === 'ESDTWipe' ? 1 : 0));
+
+      expect(await service.isNftRemoved('EDUKIWI-27d8bc-064e')).toBe(true);
+    });
+
+    it('should return false when there is no burn or wipe event', async () => {
+      jest.spyOn(indexerService, 'getEventsCount').mockResolvedValue(0);
+
+      expect(await service.isNftRemoved('CITEM-bdf5f1-1498fe')).toBe(false);
     });
   });
 });
