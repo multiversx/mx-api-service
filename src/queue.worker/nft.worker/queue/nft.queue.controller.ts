@@ -90,8 +90,8 @@ export class NftQueueController {
     try {
       const nft = await this.nftService.getSingleNft(data.identifier);
       if (!nft) {
-        if (await this.nftService.isNftBurned(data.identifier)) {
-          this.logger.log(`NFT with identifier '${data.identifier}' was burned, skipping processing`);
+        if (await this.nftService.isNftRemoved(data.identifier)) {
+          this.logger.log(`NFT with identifier '${data.identifier}' was burned or wiped, skipping processing`);
           channel.ack(message);
           return;
         }

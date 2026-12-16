@@ -13,7 +13,7 @@ describe('NftQueueController', () => {
   beforeEach(() => {
     nftService = {
       getSingleNft: jest.fn().mockResolvedValue(undefined),
-      isNftBurned: jest.fn(),
+      isNftRemoved: jest.fn(),
     };
     channel = { ack: jest.fn(), reject: jest.fn() };
     context = { getChannelRef: () => channel, getMessage: () => message };
@@ -25,18 +25,18 @@ describe('NftQueueController', () => {
     });
   });
 
-  it('should acknowledge the message when the nft was burned', async () => {
-    nftService.isNftBurned.mockResolvedValue(true);
+  it('should acknowledge the message when the nft was burned or wiped', async () => {
+    nftService.isNftRemoved.mockResolvedValue(true);
 
     await controller.onNftCreated({ identifier, settings: new ProcessNftSettings({ uploadAsset: true }) }, context);
 
-    expect(nftService.isNftBurned).toHaveBeenCalledWith(identifier);
+    expect(nftService.isNftRemoved).toHaveBeenCalledWith(identifier);
     expect(channel.ack).toHaveBeenCalledWith(message);
     expect(channel.reject).not.toHaveBeenCalled();
   });
 
-  it('should reject the message when the nft is missing but not burned', async () => {
-    nftService.isNftBurned.mockResolvedValue(false);
+  it('should reject the message when the nft is missing but not burned or wiped', async () => {
+    nftService.isNftRemoved.mockResolvedValue(false);
 
     await controller.onNftCreated({ identifier, settings: new ProcessNftSettings({ uploadAsset: true }) }, context);
 
@@ -44,8 +44,8 @@ describe('NftQueueController', () => {
     expect(channel.ack).not.toHaveBeenCalled();
   });
 
-  it('should reject the message when the burn check fails', async () => {
-    nftService.isNftBurned.mockRejectedValue(new Error('elastic unavailable'));
+  it('should reject the message when the removal check fails', async () => {
+    nftService.isNftRemoved.mockRejectedValue(new Error('elastic unavailable'));
 
     await controller.onNftCreated({ identifier, settings: new ProcessNftSettings({ uploadAsset: true }) }, context);
 

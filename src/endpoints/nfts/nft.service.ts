@@ -282,16 +282,16 @@ export class NftService {
     }
   }
 
-  async isNftBurned(identifier: string): Promise<boolean> {
+  async isNftRemoved(identifier: string): Promise<boolean> {
     const collection = TokenHelpers.getCollectionIdentifier(identifier);
     const nonce = identifier.split('-')[2];
+    const topics = [BinaryUtils.stringToHex(collection), nonce];
 
-    const burnEventsCount = await this.indexerService.getEventsCount(new EventsFilter({
-      identifier: 'ESDTNFTBurn',
-      topics: [BinaryUtils.stringToHex(collection), nonce],
-    }));
+    const eventsCounts = await Promise.all(['ESDTNFTBurn', 'ESDTWipe'].map(eventIdentifier =>
+      this.indexerService.getEventsCount(new EventsFilter({ identifier: eventIdentifier, topics }))
+    ));
 
-    return burnEventsCount > 0;
+    return eventsCounts.some(count => count > 0);
   }
 
   async getSingleNft(identifier: string): Promise<Nft | undefined> {
