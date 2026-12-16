@@ -5,6 +5,7 @@ import { TokenHelpers } from "src/utils/token.helpers";
 import { Nft } from "./entities/nft";
 import { NftAccount } from "./entities/nft.account";
 import { NftFilter } from "./entities/nft.filter";
+import { EventsFilter } from "../events/entities/events.filter";
 import { NftOwner } from "./entities/nft.owner";
 import { NftType } from "./entities/nft.type";
 import { NftQueryOptions } from "./entities/nft.query.options";
@@ -279,6 +280,18 @@ export class NftService {
     } else {
       token.ticker = token.collection;
     }
+  }
+
+  async isNftBurned(identifier: string): Promise<boolean> {
+    const collection = TokenHelpers.getCollectionIdentifier(identifier);
+    const nonce = identifier.split('-')[2];
+
+    const burnEventsCount = await this.indexerService.getEventsCount(new EventsFilter({
+      identifier: 'ESDTNFTBurn',
+      topics: [BinaryUtils.stringToHex(collection), nonce],
+    }));
+
+    return burnEventsCount > 0;
   }
 
   async getSingleNft(identifier: string): Promise<Nft | undefined> {

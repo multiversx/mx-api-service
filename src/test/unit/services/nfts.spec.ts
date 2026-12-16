@@ -3,6 +3,7 @@ import { Test } from "@nestjs/testing";
 import { ApiConfigService } from "src/common/api-config/api.config.service";
 import { AssetsService } from "src/common/assets/assets.service";
 import { IndexerService } from "src/common/indexer/indexer.service";
+import { EventsFilter } from "src/endpoints/events/entities/events.filter";
 import { LockedAssetService } from "src/common/locked-asset/locked-asset.service";
 import { PersistenceService } from "src/common/persistence/persistence.service";
 import { PluginService } from "src/common/plugins/plugin.service";
@@ -38,6 +39,7 @@ describe('NftService', () => {
             getNftCount: jest.fn(),
             getAccountEsdtByIdentifiers: jest.fn(),
             getAccountsEsdtByCollection: jest.fn(),
+            getEventsCount: jest.fn(),
           },
         },
         {
@@ -139,6 +141,28 @@ describe('NftService', () => {
       const result = await service.getNftOwnersCountRaw(identifier);
 
       expect(result).toBeNull();
+    });
+  });
+
+  describe('isNftBurned', () => {
+    it('should look for a burn event of the nft nonce in its collection', async () => {
+      jest.spyOn(indexerService, 'getEventsCount').mockResolvedValue(1);
+
+      const result = await service.isNftBurned('CITEM-bdf5f1-1498ff');
+
+      expect(result).toBe(true);
+      expect(indexerService.getEventsCount).toHaveBeenCalledWith(new EventsFilter({
+        identifier: 'ESDTNFTBurn',
+        topics: ['434954454d2d626466356631', '1498ff'],
+      }));
+    });
+
+    it('should return false when there is no burn event', async () => {
+      jest.spyOn(indexerService, 'getEventsCount').mockResolvedValue(0);
+
+      const result = await service.isNftBurned('CITEM-bdf5f1-1498ff');
+
+      expect(result).toBe(false);
     });
   });
 });
