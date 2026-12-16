@@ -69,6 +69,7 @@ describe('Token Service', () => {
             get: jest.fn(),
             batchSet: jest.fn(),
             getLocal: jest.fn(),
+            getRemote: jest.fn(),
             deleteInCache: jest.fn(),
             batchGetManyRemote: jest.fn(),
             batchApplyAll: jest.fn(),
@@ -1049,6 +1050,42 @@ describe('Token Service', () => {
       expect(result).toEqual(pngUrl);
       expect(tokenAssetesMock).toHaveBeenCalledTimes(1);
       expect(tokenAssetesMock).toHaveBeenCalledWith(identifier);
+    });
+  });
+
+  describe('getTotalAccounts', () => {
+    const metaEsdt = new TokenDetailed({ identifier: 'XMEX-fda355', type: TokenType.MetaESDT });
+    const fungible = new TokenDetailed({ identifier: 'MEX-455c57', type: TokenType.FungibleESDT });
+
+    it('should return the distinct accounts count computed by the cron for tokens with extra accounts', async () => {
+      jest.spyOn(assetsService, 'getTokenAssets').mockResolvedValue(new TokenAssets());
+      jest.spyOn(cacheService, 'getRemote').mockResolvedValue(78679);
+
+      const result = await tokenService['getTotalAccounts'](metaEsdt);
+
+      expect(result?.count).toBe(78679);
+      expect(cacheService.getRemote).toHaveBeenCalledWith(CacheInfo.TokenAccountsExtra(metaEsdt.identifier).key);
+      expect(indexerService.getEsdtAccountsCount).not.toHaveBeenCalled();
+    });
+
+    it('should not fall back to the documents count when the distinct accounts count is missing', async () => {
+      jest.spyOn(assetsService, 'getTokenAssets').mockResolvedValue(new TokenAssets({ extraTokens: ['MEX-455c57'] }));
+      jest.spyOn(cacheService, 'getRemote').mockResolvedValue(undefined);
+
+      const result = await tokenService['getTotalAccounts'](fungible);
+
+      expect(result).toBeUndefined();
+      expect(indexerService.getEsdtAccountsCount).not.toHaveBeenCalled();
+    });
+
+    it('should return the documents count for tokens without extra accounts', async () => {
+      jest.spyOn(assetsService, 'getTokenAssets').mockResolvedValue(new TokenAssets());
+      jest.spyOn(indexerService, 'getEsdtAccountsCount').mockResolvedValue(102261);
+
+      const result = await tokenService['getTotalAccounts'](fungible);
+
+      expect(result?.count).toBe(102261);
+      expect(cacheService.getRemote).not.toHaveBeenCalled();
     });
   });
 
